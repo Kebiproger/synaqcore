@@ -9,7 +9,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /build/synaq ./cmd/synaq
 
 # Минимальный образ
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates wget && \
     addgroup -S appgroup && adduser -S appuser -G appgroup
